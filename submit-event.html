@@ -201,7 +201,11 @@
         body: JSON.stringify(payload)
       });
       const result = await res.json();
-      if (!res.ok) throw new Error(result.error || 'Submission failed');
+      if (!res.ok) {
+        const e = result.error;
+        const msg = typeof e === 'string' ? e : (e && e.error && (e.error.message || e.error.type)) || JSON.stringify(e);
+        throw new Error('HTTP ' + res.status + ': ' + msg + (result.missing ? ' (' + result.missing.join(', ') + ')' : ''));
+      }
 
       this.style.display = 'none';
       const ok = document.getElementById('success-message');
@@ -210,7 +214,7 @@
     } catch (err) {
       submitBtn.disabled = false;
       submitBtn.textContent = 'Submit event for review';
-      alert('Something went wrong submitting your event. Please try again in a moment, or email toeconnect4@gmail.com.');
+      alert('Something went wrong submitting your event. Please try again in a moment, or email toeconnect4@gmail.com.\n\nDETAILS: ' + err.message);
     }
   });
 </script>
