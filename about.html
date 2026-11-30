@@ -52,9 +52,11 @@
   .values li strong{color:var(--matte-black);}
   .video-wrap{position:relative;width:100%;aspect-ratio:16/9;background:var(--charcoal);border:1px solid var(--border);margin:12px 0 10px;}
   .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:none;}
-  .video-poster{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:none;margin:0;background:var(--charcoal);cursor:pointer;overflow:hidden;font-family:inherit;}
-  .video-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;}
-  .video-poster .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;background:var(--gold);color:var(--matte-black);padding:14px 26px;border-radius:2px;font-size:17px;font-weight:500;}
+  #founderVideo{aspect-ratio:auto;max-width:200px;background:none;border:none;margin:12px 0 10px;}
+  #founderVideo.playing{aspect-ratio:16/9;max-width:480px;background:var(--charcoal);border:1px solid var(--border);}
+  .video-poster{position:relative;display:block;width:100%;padding:0;border:1px solid var(--border);background:var(--charcoal);cursor:pointer;overflow:hidden;font-family:inherit;}
+  .video-poster img{display:block;width:100%;height:auto;}
+  .video-poster .play{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;background:var(--gold);color:var(--matte-black);padding:10px 20px;border-radius:2px;font-size:16px;font-weight:500;}
   .video-poster:hover .play{background:var(--gold-light);}
   .video-poster:focus-visible{outline:3px solid var(--gold);outline-offset:3px;}
   .video-note{font-size:14px;color:#5c5a54;margin:0 0 12px;}
@@ -187,6 +189,7 @@
       frame.title = 'A message from our founder';
       frame.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
       frame.setAttribute('allowfullscreen', '');
+      box.classList.add('playing');
       box.replaceChild(frame, btn);
       frame.focus();
     });
