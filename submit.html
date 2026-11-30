@@ -215,7 +215,7 @@
       <div class="field" id="license-field" style="display:none;">
         <label for="license">License or certification number</label>
         <input type="text" id="license" name="license" placeholder="State license or certification #">
-        <div class="hint">Required for childcare, home health, medical and dental care, and mental health listings. Please enter a current, valid license number. This can earn your listing a verified badge.</div>
+        <div class="hint">Required for childcare, home health, medical and dental care, mental health counseling, and legal services listings. Please enter a current, valid license number. It is never shown publicly and can earn your listing a verified badge.</div>
         <div class="error">Enter a license or certification number.</div>
       </div>
       <div class="field">
@@ -359,7 +359,7 @@
   </div>
 </div>
 
-<footer style="background:#0E0E0C;color:rgba(251,250,247,0.78);padding:24px 22px;font-size:14px;line-height:1.6;text-align:center;"><a href="support.html" style="text-decoration:underline;">Support TOE Connect</a><br>© 2026 TOE Connect™, an initiative of Time of Essence Global Group, LLC. All rights reserved.</footer>
+<footer style="background:#0E0E0C;color:rgba(251,250,247,0.78);padding:24px 22px;font-size:14px;line-height:1.6;text-align:center;"><a href="index.html" style="text-decoration:underline;">TOE Connect</a> — a directory by Time of Essence Global Group, LLC<br><span style="display:inline-block;margin-top:8px;"><a href="about.html" style="text-decoration:underline;">About</a> · <a href="faq.html" style="text-decoration:underline;">FAQ</a> · <a href="privacy.html" style="text-decoration:underline;">Privacy Policy</a> · <a href="terms.html" style="text-decoration:underline;">Terms of Use</a> · <a href="verification.html" style="text-decoration:underline;">Verification &amp; Badges</a> · <a href="support.html" style="text-decoration:underline;">Support TOE Connect</a> · <a href="contact.html" style="text-decoration:underline;">Contact</a></span><br><span style="display:inline-block;margin-top:8px;">© 2026 TOE Connect™, an initiative of Time of Essence Global Group, LLC. All rights reserved.</span></footer>
 
 <script>
   const isRemote = document.getElementById('is-remote');
@@ -367,7 +367,7 @@
 
   const categorySelect = document.getElementById('category');
   const licenseField = document.getElementById('license-field');
-  const licensedCats = ['Childcare & daycare', 'Home health & senior care', 'Medical & dental care', 'Mental health & counseling'];
+  const licensedCats = ['Childcare & daycare', 'Home health & senior care', 'Medical & dental care', 'Mental health & counseling', 'Legal services'];
 
   categorySelect.addEventListener('change', () => {
     const needsLicense = licensedCats.includes(categorySelect.value);
