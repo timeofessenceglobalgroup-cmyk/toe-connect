@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOE Connect — Share an event</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --matte-black:#0E0E0C;
+    --charcoal:#242220;
+    --white:#FBFAF7;
+    --gold:#C9A227;
+    --gold-light:#E8C468;
+    --line-dark:rgba(14,14,12,0.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Jost',sans-serif;background:var(--white);color:var(--matte-black);}
+  h1,h2,.wordmark{font-family:'Fraunces',serif;}
+  a{color:inherit;text-decoration:none;}
+
+  header{background:var(--matte-black);color:var(--white);padding:22px 48px;display:flex;align-items:center;justify-content:space-between;}
+  .wordmark{font-size:22px;font-weight:500;}
+  .wordmark span{color:var(--gold-light);}
+  header nav a{font-size:14px;color:rgba(251,250,247,0.78);}
+
+  .wrap{max-width:600px;margin:0 auto;padding:56px 24px 96px;}
+  .eyebrow{font-size:13px;color:var(--gold);font-weight:500;margin-bottom:14px;}
+  h1{font-size:32px;font-weight:500;margin-bottom:12px;line-height:1.2;}
+  .lede{font-size:17px;color:#3a3833;margin-bottom:32px;max-width:480px;}
+
+  fieldset{border:none;margin-bottom:0;}
+  .field{margin-bottom:18px;}
+  label{display:block;font-size:16px;color:#3a3833;margin-bottom:6px;font-weight:500;}
+  input[type=text], input[type=email], input[type=url], input[type=date], select, textarea{
+    width:100%;border:1px solid #D8D5CA;border-radius:2px;padding:12px 14px;
+    font-family:'Jost',sans-serif;font-size:16px;background:var(--white);color:var(--matte-black);
+  }
+  textarea{resize:vertical;min-height:110px;}
+  input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  .field.invalid input[type=date]{border-color:#B3401F;}
+  input:focus, select:focus, textarea:focus{outline:none;border-color:var(--gold);}
+  .hint{font-size:14px;color:#5c5a54;margin-top:5px;}
+  .error{font-size:14px;color:#B3401F;margin-top:5px;display:none;}
+  .field.invalid input, .field.invalid textarea, .field.invalid select{border-color:#B3401F;}
+  .field.invalid .error{display:block;}
+
+  button[type=submit]{
+    background:var(--matte-black);color:var(--white);border:none;padding:15px 32px;
+    font-family:'Jost',sans-serif;font-size:15px;font-weight:500;border-radius:2px;cursor:pointer;width:100%;
+    transition:background .18s ease;
+  }
+  button[type=submit]:hover{background:var(--charcoal);}
+  .submit-hint{font-size:14px;color:#5c5a54;text-align:center;margin-top:12px;}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0E0E0C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TOE Connect">
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="wordmark" style="display:inline-block;color:#FBFAF7;text-decoration:none;" aria-label="TOE Connect home">TOE <span>Connect</span></a>
+  <nav style="display:flex;gap:24px;align-items:center;">
+    <a href="index.html">Home</a>
+    <a href="events.html">← Back to Community Events</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <div class="eyebrow">Community Events</div>
+  <h1>Share an event</h1>
+  <p class="lede">Hosting a networking meetup, workshop, or gathering for Black-owned businesses in Wisconsin? Tell us about it. It's free, and every event is reviewed before it appears.</p>
+
+  <form id="event-form" novalidate>
+    <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">
+      <label for="fax_number">Leave this field empty</label>
+      <input type="text" id="fax_number" name="fax_number" tabindex="-1" autocomplete="off">
+    </div>
+
+    <div class="field" data-required="true">
+      <label for="eventName">Event name</label>
+      <input type="text" id="eventName" name="eventName" maxlength="120" placeholder="Milwaukee Black Business Networking Night">
+      <div class="error">Enter the event name.</div>
+    </div>
+
+    <div class="field" data-required="true" data-type="date">
+      <label for="eventDate">Date</label>
+      <input type="date" id="eventDate" name="eventDate">
+      <div class="hint">Add the start time in the description below.</div>
+      <div class="error">Choose a date that is today or later.</div>
+    </div>
+
+    <div class="field" data-required="true">
+      <label for="location">Location</label>
+      <input type="text" id="location" name="location" maxlength="200" placeholder="Venue and city, or &quot;Online (Zoom)&quot;">
+      <div class="error">Enter where the event is happening.</div>
+    </div>
+
+    <div class="field" data-required="true">
+      <label for="description">Description</label>
+      <textarea id="description" name="description" maxlength="400" placeholder="Start time, who it's for, and what to expect. Two or three sentences is plenty."></textarea>
+      <div class="hint"><span id="desc-count">0</span> / 400 characters</div>
+      <div class="error">Add a short description.</div>
+    </div>
+
+    <div class="field" data-type="url">
+      <label for="rsvpLink">RSVP or event link (optional)</label>
+      <input type="url" id="rsvpLink" name="rsvpLink" maxlength="500" placeholder="https://">
+      <div class="hint">If people can sign up or learn more online, a button will appear on the event.</div>
+      <div class="error">Enter a link that starts with https://</div>
+    </div>
+
+    <div class="field" data-required="true">
+      <label for="submittedBy">Your name or organization</label>
+      <input type="text" id="submittedBy" name="submittedBy" maxlength="120" placeholder="Who is hosting?">
+      <div class="hint">Used only so we can follow up. It is not shown publicly.</div>
+      <div class="error">Enter your name or organization.</div>
+    </div>
+
+    <div class="field" data-required="true">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" maxlength="200" placeholder="you@yourbusiness.com">
+      <div class="hint">Used to confirm your event. It is not shown publicly.</div>
+      <div class="error">Enter a valid email.</div>
+    </div>
+
+    <button type="submit">Submit event for review</button>
+    <p class="submit-hint">Events are reviewed before they appear publicly. Submitting does not guarantee an event will be posted.</p>
+    <p class="submit-hint" style="margin-top:6px;">See our <a href="terms.html" style="color:#5c5a54;text-decoration:underline;">Terms of Use</a> and <a href="privacy.html" style="color:#5c5a54;text-decoration:underline;">Privacy Policy</a>.</p>
+  </form>
+
+  <div id="success-message" style="display:none;text-align:center;padding:40px 20px;" role="status" tabindex="-1">
+    <h2 style="font-size:28px;margin-bottom:12px;">Thank you!</h2>
+    <p style="font-size:17px;color:#3a3833;max-width:420px;margin:0 auto 20px;">Your event has been submitted for review. It'll appear on the Community Events page once approved.</p>
+    <p><a href="events.html" style="color:#8A6A0E;text-decoration:underline;font-size:16px;">Back to Community Events</a></p>
+  </div>
+</div>
+
+<script>
+  const formStartedAt = Date.now();
+  const dateInput = document.getElementById('eventDate');
+  function todayStr() {
+    const t = new Date();
+    return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
+  }
+  dateInput.min = todayStr();
+
+  const desc = document.getElementById('description');
+  desc.addEventListener('input', function () {
+    document.getElementById('desc-count').textContent = this.value.length;
+  });
+
+  document.getElementById('event-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    let valid = true;
+
+    this.querySelectorAll('.field').forEach(field => {
+      const input = field.querySelector('input, select, textarea');
+      const val = input.value.trim();
+      const required = field.dataset.required === 'true';
+      let bad = required && !val;
+      if (!bad && val && input.type === 'email') bad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+      if (!bad && val && input.type === 'url') bad = !/^https?:\/\//i.test(val);
+      if (!bad && val && input.type === 'date') bad = val < todayStr();
+      field.classList.toggle('invalid', bad);
+      if (bad) valid = false;
+    });
+    if (!valid) {
+      const firstBad = this.querySelector('.field.invalid input, .field.invalid textarea');
+      if (firstBad) firstBad.focus();
+      return;
+    }
+
+    const submitBtn = this.querySelector('button[type=submit]');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting…';
+
+    const payload = {
+      eventName: document.getElementById('eventName').value.trim(),
+      eventDate: dateInput.value,
+      location: document.getElementById('location').value.trim(),
+      description: desc.value.trim(),
+      rsvpLink: document.getElementById('rsvpLink').value.trim(),
+      submittedBy: document.getElementById('submittedBy').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      hp: document.getElementById('fax_number').value,
+      elapsedMs: Date.now() - formStartedAt
+    };
+
+    try {
+      const res = await fetch('/.netlify/functions/submit-event', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const result = await res.json();
+      if (!res.ok) throw new Error(result.error || 'Submission failed');
+
+      this.style.display = 'none';
+      const ok = document.getElementById('success-message');
+      ok.style.display = 'block';
+      ok.focus();
+    } catch (err) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit event for review';
+      alert('Something went wrong submitting your event. Please try again in a moment, or email toeconnect4@gmail.com.');
+    }
+  });
+</script>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/service-worker.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
