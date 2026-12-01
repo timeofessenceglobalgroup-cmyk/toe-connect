@@ -478,6 +478,14 @@
   .founder-text h2{font-size:24px;font-weight:500;margin-bottom:12px;}
   .founder-text p{font-size:16px;color:var(--muted);}
 
+  /* founder note in hero: photo, one line, Watch button (links to About page video) */
+  .founder-note{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:230px;text-align:center;}
+  .founder-note__text{margin:0;font-size:16px;line-height:1.4;color:#fff;}
+  .founder-note__btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;background:var(--gold);color:var(--matte-black);font-size:16px;font-weight:500;border-radius:2px;transition:background .18s ease;}
+  .founder-note__btn:hover{background:var(--gold-light);}
+  .founder-note__btn:focus-visible{outline:3px solid #fff;outline-offset:3px;}
+  @media(max-width:860px){.founder-note{max-width:none;align-items:flex-start;text-align:left;}}
+
   /* ---------- footer ---------- */
   footer{
     background:var(--matte-black);
@@ -573,7 +581,14 @@
       <div class="hero-eyebrow">A Time of Essence Global Group directory · Free to list, always</div>
            <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:12px;">
         <h1 style="margin:0;flex:1 1 280px;">Find Black-owned businesses across Wisconsin</h1>
-        <img src="founder.jpg" alt="Kim Watt-Daniels, founder of TOE Connect" style="width:130px;height:130px;border-radius:50%;object-fit:cover;object-position:center top;" onerror="this.style.display='none';">
+        <div class="founder-note">
+          <img src="founder.jpg" alt="Kim Watt-Daniels, founder of TOE Connect" style="width:130px;height:130px;border-radius:50%;object-fit:cover;object-position:center top;" onerror="this.style.display='none';">
+          <p class="founder-note__text">A note from our founder: why this directory is free</p>
+          <a class="founder-note__btn" href="about.html#founder" aria-label="Watch a note from our founder: why this directory is free">
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 1.2v11.6L12.4 7z" fill="currentColor"></path></svg>
+            Watch
+          </a>
+        </div>
       </div>
       <p class="lede">Search a growing network of Wisconsin entrepreneurs, service providers, and creatives — many available in person, some serving clients virtually across state lines.</p>
       <form class="search-bar" id="searchForm" autocomplete="off">
