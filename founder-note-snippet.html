@@ -1,0 +1,56 @@
+<!-- ============================================================
+  TOE Connect home page: "A note from our founder" line + Watch button
+  PASTE THIS RIGHT AFTER your founder photo in the hero section of index.html.
+  The link goes to the About page, where the full video lives.
+  ============================================================ -->
+
+<div class="founder-note">
+  <p class="founder-note__text">A note from our founder: why this directory is free</p>
+  <a class="founder-note__btn" href="/about#founder" aria-label="Watch a note from our founder: why this directory is free">
+    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 1.2v11.6L12.4 7z" fill="currentColor"></path></svg>
+    Watch
+  </a>
+</div>
+
+<style>
+  .founder-note {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    max-width: 260px;
+    margin-top: 12px;
+  }
+  .founder-note__text {
+    margin: 0;
+    font-size: 16px;          /* large enough to read comfortably */
+    line-height: 1.4;
+    color: #FFFFFF;           /* white on your black hero */
+  }
+  .founder-note__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;         /* easy to tap on a phone */
+    padding: 0 20px;
+    background: #C9A227;      /* your gold */
+    color: #111111;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 2px;
+  }
+  .founder-note__btn:hover { background: #DDB93A; }
+  .founder-note__btn:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+
+  @media (max-width: 640px) {
+    .founder-note { align-items: center; max-width: none; text-align: center; }
+  }
+</style>
+
+<!-- ============================================================
+  ABOUT PAGE (about.html): so the Watch button lands on the video,
+  add id="founder" to the element that wraps "A message from our founder"
+  (the heading or its section), for example:
+      <section id="founder"> ... A message from our founder ... video ... </section>
+  ============================================================ -->
