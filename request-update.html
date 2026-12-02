@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOE Connect — Request an update</title>
+<meta name="description" content="Listed on TOE Connect? Tell us what to change and we will update your listing for you, free of charge.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --matte-black:#0E0E0C;
+    --charcoal:#242220;
+    --white:#FBFAF7;
+    --gold:#C9A227;
+    --gold-light:#E8C468;
+    --line-dark:rgba(14,14,12,0.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Jost',sans-serif;background:var(--white);color:var(--matte-black);}
+  h1,h2,.wordmark{font-family:'Fraunces',serif;}
+  a{color:inherit;text-decoration:none;}
+
+  header{background:var(--matte-black);color:var(--white);padding:22px 48px;display:flex;align-items:center;justify-content:space-between;}
+  .wordmark{font-size:22px;font-weight:500;}
+  .wordmark span{color:var(--gold-light);}
+  header nav a{font-size:14px;color:rgba(251,250,247,0.78);}
+
+  .wrap{max-width:600px;margin:0 auto;padding:56px 24px 96px;}
+  .eyebrow{font-size:13px;color:var(--gold);font-weight:500;margin-bottom:14px;}
+  h1{font-size:32px;font-weight:500;margin-bottom:12px;line-height:1.2;}
+  .lede{font-size:17px;color:#3a3833;margin-bottom:32px;max-width:480px;}
+
+  .field{margin-bottom:18px;}
+  label{display:block;font-size:16px;color:#3a3833;margin-bottom:6px;font-weight:500;}
+  input[type=text], input[type=email], input[type=tel], select, textarea{
+    width:100%;border:1px solid #D8D5CA;border-radius:2px;padding:12px 14px;
+    font-family:'Jost',sans-serif;font-size:16px;background:var(--white);color:var(--matte-black);
+  }
+  textarea{resize:vertical;min-height:130px;}
+  input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  input:focus, select:focus, textarea:focus{outline:none;border-color:var(--gold);}
+  .hint{font-size:14px;color:#5c5a54;margin-top:5px;}
+  .error{font-size:14px;color:#B3401F;margin-top:5px;display:none;}
+  .field.invalid input, .field.invalid textarea, .field.invalid select{border-color:#B3401F;}
+  .field.invalid .error{display:block;}
+
+  .free-note{background:var(--charcoal);color:var(--white);padding:14px 18px;border-radius:2px;margin-bottom:28px;font-size:16px;}
+  .free-note b{color:var(--gold-light);}
+
+  .auth-box{border:1px solid #D8D5CA;padding:16px 18px;background:#F6F4EC;}
+  .auth-box label{display:flex;align-items:flex-start;gap:10px;font-weight:400;margin-bottom:0;cursor:pointer;}
+  .auth-box input{width:auto;margin-top:5px;}
+
+  button[type=submit]{
+    background:var(--matte-black);color:var(--white);border:none;padding:15px 32px;
+    font-family:'Jost',sans-serif;font-size:15px;font-weight:500;border-radius:2px;cursor:pointer;width:100%;
+    transition:background .18s ease;
+  }
+  button[type=submit]:hover{background:var(--charcoal);}
+  button[type=submit]:disabled{opacity:.7;cursor:default;}
+  .submit-hint{font-size:14px;color:#5c5a54;text-align:center;margin-top:12px;}
+  @media(max-width:700px){header{padding:18px 22px;}}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0E0E0C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TOE Connect">
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="wordmark" style="display:inline-block;color:#FBFAF7;text-decoration:none;" aria-label="TOE Connect home">TOE <span>Connect</span></a>
+  <nav style="display:flex;gap:24px;align-items:center;">
+    <a href="index.html">Home</a>
+    <a href="faq.html">← Back to FAQ</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <div class="eyebrow">For listed businesses</div>
+  <h1>Request an update</h1>
+  <p class="lede">Too busy to keep your listing current? Tell us what to change and we will update it for you.</p>
+
+  <div class="free-note"><b>Free, always.</b> We aim to make changes within 3 business days.</div>
+
+  <form id="update-form" novalidate>
+    <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">
+      <label for="fax_number">Leave this field empty</label>
+      <input type="text" id="fax_number" name="fax_number" tabindex="-1" autocomplete="off">
+    </div>
+
+    <div class="field" data-required="true">
+      <label for="businessName">Business name</label>
+      <input type="text" id="businessName" name="businessName" maxlength="120" placeholder="The name as it appears in the directory">
+      <div class="error">Enter your business name.</div>
+    </div>
+
+    <div class="field" data-required="true">
+      <label for="requestType">What would you like us to do?</label>
+      <select id="requestType" name="requestType">
+        <option value="">Select one</option>
+        <option>Update my listing</option>
+        <option>Hide my listing for now</option>
+        <option>Remove my listing</option>
+      </select>
+      <div class="hint">Hiding keeps your listing saved so we can bring it back later. Removing deletes it.</div>
+      <div class="error">Choose what you would like us to do.</div>
+    </div>
+
+    <div class="field" id="details-field">
+      <label for="details">What needs to change?</label>
+      <textarea id="details" name="details" maxlength="1000" placeholder="For example: new hours, a new phone number, a new address, a different description, or a new booking link. Please include the exact wording you want shown."></textarea>
+      <div class="hint"><span id="details-count">0</span> / 1000 characters</div>
+      <div class="error">Tell us what to change.</div>
+    </div>
+
+    <div class="field" data-required="true">
+      <label for="yourName">Your name</label>
+      <input type="text" id="yourName" name="yourName" maxlength="120" autocomplete="name" placeholder="Who is sending this request?">
+      <div class="error">Enter your name.</div>
+    </div>
+
+    <div class="field" data-required="true">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" maxlength="200" autocomplete="email" placeholder="you@yourbusiness.com">
+      <div class="hint">Used only to confirm and follow up on your request. It is not shown publicly.</div>
+      <div class="error">Enter a valid email.</div>
+    </div>
+
+    <div class="field">
+      <label for="phone">Phone <span style="color:#6b6860;font-weight:400;">(optional)</span></label>
+      <input type="tel" id="phone" name="phone" maxlength="40" autocomplete="tel" placeholder="(414) 555-0100">
+    </div>
+
+    <div class="field auth-box" id="auth-field" data-required="true" data-type="checkbox">
+      <label>
+        <input type="checkbox" id="authorized" name="authorized">
+        <span>I am the owner or an authorized representative of this business.</span>
+      </label>
+      <div class="error">Please confirm this so we can protect your listing.</div>
+    </div>
+
+    <button type="submit">Send update request</button>
+    <p class="submit-hint">To keep your listing safe, we may confirm your request using the email or phone number already on file before we change anything.</p>
+    <p class="submit-hint" style="margin-top:6px;">See our <a href="terms.html" style="color:#5c5a54;text-decoration:underline;">Terms of Use</a> and <a href="privacy.html" style="color:#5c5a54;text-decoration:underline;">Privacy Policy</a>.</p>
+    <p class="submit-hint" style="margin-top:6px;">Need help? Email <a href="mailto:toeconnect4@gmail.com" style="color:#5c5a54;text-decoration:underline;">toeconnect4@gmail.com</a> or call <a href="tel:4143480307,1" style="color:#5c5a54;text-decoration:underline;">414-348-0307 ext. 1</a>.</p>
+  </form>
+
+  <div id="success-message" style="display:none;text-align:center;padding:40px 20px;" role="status" tabindex="-1">
+    <h2 style="font-size:28px;margin-bottom:12px;">Thank you!</h2>
+    <p style="font-size:17px;color:#3a3833;max-width:440px;margin:0 auto 20px;">We received your request. We will confirm it with you and aim to make the change within 3 business days.</p>
+    <p><a href="index.html" style="color:#8A6A0E;text-decoration:underline;font-size:16px;">Back to the directory</a></p>
+  </div>
+</div>
+
+<footer style="background:#0E0E0C;color:rgba(251,250,247,0.78);padding:24px 22px;font-size:14px;line-height:1.6;text-align:center;"><a href="index.html" style="text-decoration:underline;">TOE Connect</a> — a directory by Time of Essence Global Group, LLC<br><span style="display:inline-block;margin-top:8px;"><a href="about.html" style="text-decoration:underline;">About</a> · <a href="faq.html" style="text-decoration:underline;">FAQ</a> · <a href="request-update.html" style="text-decoration:underline;">Request an update</a> · <a href="privacy.html" style="text-decoration:underline;">Privacy Policy</a> · <a href="terms.html" style="text-decoration:underline;">Terms of Use</a> · <a href="verification.html" style="text-decoration:underline;">Verification &amp; Badges</a> · <a href="support.html" style="text-decoration:underline;">Support TOE Connect</a> · <a href="contact.html" style="text-decoration:underline;">Contact</a></span><br><span style="display:inline-block;margin-top:8px;">© 2026 TOE Connect™, an initiative of Time of Essence Global Group, LLC. All rights reserved.</span></footer>
+
+<script>
+  const formStartedAt = Date.now();
+  const typeSelect = document.getElementById('requestType');
+  const detailsField = document.getElementById('details-field');
+  const details = document.getElementById('details');
+
+  function syncType() {
+    const isUpdate = typeSelect.value === 'Update my listing';
+    detailsField.dataset.required = isUpdate ? 'true' : 'false';
+    detailsField.querySelector('label').textContent = isUpdate ? 'What needs to change?' : 'Anything else we should know? (optional)';
+    if (!isUpdate) detailsField.classList.remove('invalid');
+  }
+  typeSelect.addEventListener('change', syncType);
+  syncType();
+
+  details.addEventListener('input', function () {
+    document.getElementById('details-count').textContent = this.value.length;
+  });
+
+  document.getElementById('update-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    let valid = true;
+
+    this.querySelectorAll('.field').forEach(field => {
+      const input = field.querySelector('input, select, textarea');
+      if (!input) return;
+      const required = field.dataset.required === 'true';
+      let bad;
+      if (input.type === 'checkbox') {
+        bad = required && !input.checked;
+      } else {
+        const val = input.value.trim();
+        bad = required && !val;
+        if (!bad && val && input.type === 'email') bad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+      }
+      field.classList.toggle('invalid', !!bad);
+      if (bad) valid = false;
+    });
+    if (!valid) {
+      const firstBad = this.querySelector('.field.invalid input, .field.invalid textarea, .field.invalid select');
+      if (firstBad) firstBad.focus();
+      return;
+    }
+
+    const submitBtn = this.querySelector('button[type=submit]');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+
+    const payload = {
+      businessName: document.getElementById('businessName').value.trim(),
+      requestType: typeSelect.value,
+      details: details.value.trim(),
+      yourName: document.getElementById('yourName').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      authorized: document.getElementById('authorized').checked,
+      hp: document.getElementById('fax_number').value,
+      elapsedMs: Date.now() - formStartedAt
+    };
+
+    try {
+      const res = await fetch('/.netlify/functions/request-update', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const result = await res.json();
+      if (!res.ok) throw new Error(result.error || 'Submission failed');
+
+      this.style.display = 'none';
+      const ok = document.getElementById('success-message');
+      ok.style.display = 'block';
+      ok.focus();
+    } catch (err) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send update request';
+      alert('Something went wrong sending your request. Please try again in a moment, or email toeconnect4@gmail.com.');
+    }
+  });
+</script>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/service-worker.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
