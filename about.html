@@ -144,14 +144,14 @@
     </ul>
 
     <h2 id="founder" style="scroll-margin-top:16px;">A message from our founder</h2>
-    <div class="video-wrap" id="founderVideo" data-yt="ysYGiMEBBI8">
+    <div class="video-wrap" id="founderVideo" data-yt="RDShzuXyYiE">
       <button type="button" class="video-poster" id="founderPlay" aria-label="Play a message from our founder">
         <img src="founder.jpg" alt="Kim Watt-Daniels, founder of TOE Connect" loading="lazy">
         <span class="play">▶ Play video</span>
       </button>
     </div>
     <p class="video-note">Playing this video loads content from YouTube.</p>
-    <p>A short note from Kim Watt-Daniels, founder of Time of Essence Global Group, on why this directory is free, and always will be.</p>
+    <p>A short note from Kim Watt-Daniels, founder of TOE Connect, on why she started this free directory for Black-owned businesses in Wisconsin.</p>
 
     <div class="cta-row">
       <a href="index.html" class="btn btn-dark">Browse the directory</a>
@@ -187,7 +187,7 @@
       var id = box.getAttribute('data-yt');
       if (!/^[\w-]{11}$/.test(id)) return;
       var frame = document.createElement('iframe');
-      frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1';
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
       frame.title = 'A message from our founder';
       frame.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
       frame.setAttribute('allowfullscreen', '');
