@@ -313,9 +313,11 @@
         <input type="tel" id="phone" name="phone" placeholder="(414) 555-0100">
         <div class="hint">Have an extension? Add it after the number, like 414-555-0100 ext. 2.</div>
       </div>
-      <div class="field">
-        <label for="website">Website or social link <span style="color:#6b6860">(optional)</span></label>
-        <input type="url" id="website" name="website" placeholder="https://">
+      <div class="field" id="website-field">
+        <label for="website">Website or social page <span style="color:#6b6860">(optional)</span></label>
+        <input type="url" id="website" name="website" placeholder="yourbusiness.com or facebook.com/yourbusiness">
+        <div class="hint">This becomes the &quot;Visit website&quot; link on your listing, so customers can go straight to you. Use your website, or your Facebook or Instagram page if you don't have one. Leave it blank and no link will show.</div>
+        <div class="error">Enter a web address, like yourbusiness.com or https://facebook.com/yourbusiness</div>
       </div>
       <div class="field" id="video-field">
        <label for="video">Meet the Owner — short video or photo with voiceover <span style="color:#6b6860">(optional)</span></label>
@@ -440,6 +442,24 @@
     }));
   }
 
+  // Returns '' when left blank, a clean https:// (or http://) address when valid, or null when it isn't a web address.
+  function normalizeWebsite(raw) {
+    let s = String(raw || '').trim();
+    if (!s) return '';
+    if (/\s/.test(s) || s.length > 300) return null;
+    if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(s)) {
+      if (/^[a-z][a-z0-9+.-]*:/i.test(s)) return null;          // blocks javascript:, mailto:, etc.
+      if (!/^[^\/]+\.[a-z]{2,}(\/|$|\?|#)/i.test(s)) return null; // e.g. "@mybusiness" is not a web address
+      s = 'https://' + s;
+    }
+    try {
+      const u = new URL(s);
+      if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
+      if (!/\.[a-z]{2,}$/i.test(u.hostname)) return null;
+      return u.href;
+    } catch (e) { return null; }
+  }
+
   // Live counters for the short description (characters) and full bio (words).
   const BIO_MAX_WORDS = 250;
   const wordCount = (t) => String(t || '').trim().split(/\s+/).filter(Boolean).length;
@@ -494,6 +514,17 @@
       bioField.classList.remove('invalid');
     }
 
+    // Website: accept "yourbusiness.com" and add https:// for them; reject anything that isn't a web address.
+    const websiteInput = document.getElementById('website');
+    const websiteField = document.getElementById('website-field');
+    const websiteValue = normalizeWebsite(websiteInput.value);
+    if (websiteValue === null) {
+      websiteField.classList.add('invalid');
+      valid = false;
+    } else {
+      websiteField.classList.remove('invalid');
+    }
+
     const bookingInput = document.getElementById('booking');
     const bookingField = document.getElementById('booking-field');
     if (bookingInput.value.trim() && !/^https:\/\/\S+\.\S+$/i.test(bookingInput.value.trim())) {
@@ -536,7 +567,7 @@
       email: document.getElementById('email').value.trim(),
       emailPublic: document.getElementById('email-public').checked,
       phone: document.getElementById('phone').value.trim(),
-      website: document.getElementById('website').value.trim(),
+      website: websiteValue,
       video: document.getElementById('video').value.trim(),
       booking: document.getElementById('booking').value.trim(),
       license: document.getElementById('license').value.trim(),
