@@ -136,6 +136,25 @@ exports.handler = async function (event) {
   // --- Booking link (optional; must be a real https:// link) ---
   const booking = String(data.booking || '').trim();
   const bookingInvalid = booking !== '' && !/^https:\/\/\S+\.\S+$/i.test(booking);
+  // --- Website / social page (optional; must be a real web address, saved with https:// added if missing) ---
+  function cleanWebsite(raw) {
+    let s = String(raw || '').trim();
+    if (!s) return '';
+    if (/\s/.test(s) || s.length > 300) return null;
+    if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(s)) {
+      if (/^[a-z][a-z0-9+.-]*:/i.test(s)) return null;
+      if (!/^[^\/]+\.[a-z]{2,}(\/|$|\?|#)/i.test(s)) return null;
+      s = 'https://' + s;
+    }
+    try {
+      const u = new URL(s);
+      if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
+      if (!/\.[a-z]{2,}$/i.test(u.hostname)) return null;
+      return u.href;
+    } catch (e) { return null; }
+  }
+  const websiteClean = cleanWebsite(data.website);
+  const websiteInvalid = websiteClean === null;
   const videoLink = String(data.video || '').trim();
   const videoInvalid = videoLink !== '' && !/^https:\/\/\S+\.\S+$/i.test(videoLink);
 
@@ -157,6 +176,7 @@ exports.handler = async function (event) {
   if (needsLicense && !data.license) missing.push('license');
   if (bookingInvalid) missing.push('booking');
   if (videoInvalid) missing.push('video');
+  if (websiteInvalid) missing.push('website');
 
   if (missing.length) {
     return {
@@ -194,7 +214,7 @@ exports.handler = async function (event) {
     'Contact Email': data.email,
     'Email Public': !!data.emailPublic,
     'Phone': cleanPhoneForSave(data.phone),
-    'Website / Social': data.website || '',
+    'Website / Social': websiteClean,
     'Video URL': videoLink,
     'Booking Link': booking,
     'License/Certification #': data.license || '',
