@@ -76,7 +76,6 @@ exports.handler = async function (event) {
       bookingUrl: safeUrl(r.fields['Booking Link']),
       logoUrl: (r.fields['Logo/Photo'] && r.fields['Logo/Photo'][0] && r.fields['Logo/Photo'][0].url) || '',
       businessVerified: !!r.fields['DFI Checked'],
-      licenseVerified: !!r.fields['License Checked'],
       ownershipReviewed: !!r.fields['Ownership Reviewed'],
       mbeCertified: !!r.fields['MBE Certified']
     }));
