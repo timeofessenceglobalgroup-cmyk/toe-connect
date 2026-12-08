@@ -85,6 +85,8 @@
   .profile-bio.bio-clamp.open{max-height:none;}
   .bio-toggle{background:none;border:none;padding:0;margin-bottom:28px;font-family:inherit;font-size:16px;color:var(--gold);text-decoration:underline;cursor:pointer;}
   footer a:hover{color:var(--gold-light);}
+  .badge-note{font-size:14px;color:#5c5a54;margin-top:20px;}
+  .badge-note a{color:#8A6A0E;text-decoration:underline;}
 
   @media(max-width:860px){
     header,.wrap,footer{padding-left:22px;padding-right:22px;}
@@ -220,7 +222,6 @@
     womenOwned: true,
     veteranOwned: true,
     businessVerified: true,
-    licenseVerified: false,
     ownershipReviewed: true,
     mbeCertified: false
   };
@@ -321,7 +322,6 @@
 
     const badgeDefs = [
       [b.businessVerified, '✓ Business Verified', '#EFF6EC', '#2F6B3A'],
-      [b.licenseVerified, '✓ License Verified', '#EFF6EC', '#2F6B3A'],
       [b.ownershipReviewed, '✓ Black-Owned — Attested & Reviewed', '#EFF6EC', '#2F6B3A'],
       [b.mbeCertified, '🏆 WI MBE Certified', '#FBF3DC', '#8A6A0E'],
       [b.womenOwned, 'Women-owned', '#FBF3DC', '#8A6A0E'],
@@ -368,6 +368,7 @@
         ${phoneHTML}
         ${emailHTML}
       </div>
+      <p class="badge-note">Badges reflect what TOE Connect confirmed on the date checked. Before doing business with any company, please confirm its licenses with the State of Wisconsin. <a href="verification.html">How verification works</a></p>
     `;
     // Long bios start collapsed with a "Read more" button.
     const bioEl = document.getElementById('bio-text');

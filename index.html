@@ -721,7 +721,7 @@
     <a href="terms.html">Terms of Use</a>
   </div>
 </footer>
-<div class="disclaimer-bar">Listings are reviewed before approval, but businesses are responsible for maintaining their own licenses, certifications, and conduct. <a href="verification.html" style="color:rgba(251,250,247,0.75);text-decoration:underline;">See our full Verification Notice →</a></div>
+<div class="disclaimer-bar">Listings are reviewed before approval, but businesses are responsible for maintaining their own licenses, certifications, and conduct. Badges show what TOE Connect confirmed on the date checked. Before doing business with any company, please confirm its licenses with the State of Wisconsin. <a href="verification.html" style="color:rgba(251,250,247,0.75);text-decoration:underline;">See our full Verification Notice →</a></div>
 <div class="copyright-bar">© 2026 TOE Connect™, an initiative of Time of Essence Global Group, LLC. All rights reserved.</div>
 
 <script>
@@ -776,8 +776,8 @@
 
   const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-  const isVerified = (i) => !!(i.businessVerified || i.licenseVerified || i.ownershipReviewed);
-  const verifyScore = (i) => [i.businessVerified, i.licenseVerified, i.ownershipReviewed, i.mbeCertified].filter(Boolean).length;
+  const isVerified = (i) => !!(i.businessVerified || i.ownershipReviewed);
+  const verifyScore = (i) => [i.businessVerified, i.ownershipReviewed, i.mbeCertified].filter(Boolean).length;
 
   // "Milwaukee" -> "Milwaukee, WI" (older listings that already say ", WI" are left alone)
   function cityLine(item) {
@@ -861,7 +861,6 @@
 
     const badges = [];
     if (item.businessVerified) badges.push('<span class="badge b-green">✓ Business Verified</span>');
-    if (item.licenseVerified) badges.push('<span class="badge b-green">✓ License Verified</span>');
     if (item.ownershipReviewed) badges.push('<span class="badge b-green">✓ Black-Owned — Attested &amp; Reviewed</span>');
     if (item.mbeCertified) badges.push('<span class="badge b-gold">🏆 WI MBE Certified</span>');
     if (item.videoUrl) badges.push('<span class="badge b-purple">🎥 Owner Spotlight</span>');
