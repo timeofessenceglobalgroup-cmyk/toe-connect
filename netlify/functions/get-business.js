@@ -161,7 +161,6 @@ exports.handler = async function (event) {
       womenOwned: !!record.fields['Women-Owned'],
       veteranOwned: !!record.fields['Veteran-Owned'],
       businessVerified: !!record.fields['DFI Checked'],
-      licenseVerified: !!record.fields['License Checked'],
       ownershipReviewed: !!record.fields['Ownership Reviewed'],
       mbeCertified: !!record.fields['MBE Certified']
     };
