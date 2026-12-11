@@ -631,6 +631,7 @@
       <h4>Business details</h4>
       <label class="check"><input type="checkbox" data-toggle="verified"> Verified</label>
       <label class="check"><input type="checkbox" data-toggle="women"> Women-owned</label>
+      <label class="check"><input type="checkbox" data-toggle="veteran"> Veteran-owned</label>
     </div>
 
     <button type="button" class="reset" id="resetBtn">Reset all filters</button>
@@ -914,6 +915,7 @@
     if (activeToggles.has('homebased') && !item.homeBased) return false;
     if (activeToggles.has('verified') && !isVerified(item)) return false;
     if (activeToggles.has('women') && !item.womenOwned) return false;
+    if (activeToggles.has('veteran') && !item.veteranOwned) return false;
     if (keyword) {
       const hay = [item.name, item.description, item.category, item.city].join(' ').toLowerCase();
       if (!keyword.split(/\s+/).every(w => hay.includes(w))) return false;
