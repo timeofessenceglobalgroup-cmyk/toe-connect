@@ -170,6 +170,8 @@ exports.handler = async function (event) {
   if (!data.shortdesc || String(data.shortdesc).length > 300) missing.push('shortdesc');
   // The form limits the bio to 250 words; the server allows a little extra so counting differences never reject a valid bio.
   if (String(data.fullbio || '').trim().split(/\s+/).filter(Boolean).length > 300) missing.push('fullbio');
+  if (!String(data.ownerfirst || '').trim()) missing.push('ownerfirst');
+  if (!String(data.ownerlast || '').trim()) missing.push('ownerlast');
   if (!data.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) missing.push('email');
   if (!data.blackOwned) missing.push('blackOwned');
   if (!data.termsAccepted) missing.push('termsAccepted');
@@ -241,9 +243,13 @@ exports.handler = async function (event) {
   // "Owner Names (Public)" is shown on the listing only if the owner chose to type it. Both are kept with the
   // extra columns so a listing still saves if either column is missing in Airtable.
   const cleanName = (s, max) => String(s || '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
-  const ownerName = cleanName(data.ownername, 100);
+  const ownerFirst = cleanName(data.ownerfirst, 60);
+  const ownerLast = cleanName(data.ownerlast, 60);
+  const ownerName = [ownerFirst, ownerLast].filter(Boolean).join(' ');
   const ownerNamesPublic = cleanName(data.ownernames, 150);
   if (ownerName) duplicateFields['Owner Name'] = ownerName;
+  if (ownerFirst) duplicateFields['Owner First Name'] = ownerFirst;
+  if (ownerLast) duplicateFields['Owner Last Name'] = ownerLast;
   if (ownerNamesPublic) duplicateFields['Owner Names (Public)'] = ownerNamesPublic;
   try {
     const dups = await findPossibleDuplicates({ baseId, apiKey, table, email: data.email, phone: data.phone });
