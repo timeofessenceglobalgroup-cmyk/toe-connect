@@ -858,6 +858,7 @@
     const ownerTags = (item.womenOwned ? '<span class="women-tag">Women-owned</span>' : '') +
       (item.veteranOwned ? '<span class="women-tag">Veteran-owned</span>' : '');
     const ownerTagRow = ownerTags ? `<div class="owner-tags">${ownerTags}</div>` : '';
+    const ownerLine = item.ownerNames ? `<div class="card-line">👤 ${esc(item.ownerNames.indexOf(' and ') > -1 || item.ownerNames.indexOf(',') > -1 || item.ownerNames.indexOf('&') > -1 ? 'Owners' : 'Owner')}: ${esc(item.ownerNames)}</div>` : '';
     const videoLink = item.videoUrl ? `<a href="${esc(item.videoUrl)}" target="_blank" rel="noopener" class="video-link">▶ Meet the Owner</a>` : '';
 
     const badges = [];
@@ -894,7 +895,7 @@
           <h3>${esc(item.name)}</h3>
           ${siteRow}
           <div class="card-loc">${esc(loc)}</div>
-          <div class="card-info">${addressLine}${hoursRow}</div>
+          <div class="card-info">${ownerLine}${addressLine}${hoursRow}</div>
           <div class="card-desc">${esc(item.description)}</div>
           ${badgeRow}
           ${contactRow}

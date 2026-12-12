@@ -298,6 +298,16 @@
 
     <fieldset>
       <legend>Contact</legend>
+      <div class="field">
+        <label for="ownername">Your name <span style="color:#6b6860">(owner or contact person)</span></label>
+        <input type="text" id="ownername" name="ownername" maxlength="100" autocomplete="name" placeholder="Jane Smith">
+        <div class="hint">Used only so we can greet you by name when we email you. It is not shown publicly.</div>
+      </div>
+      <div class="field">
+        <label for="ownernames">Owner name(s) to show on my listing <span style="color:#6b6860">(optional)</span></label>
+        <input type="text" id="ownernames" name="ownernames" maxlength="150" placeholder="Jane Smith, or Jane Smith and Marcus Lee">
+        <div class="hint">Leave this blank to keep owner names off your listing. If you fill it in, the names appear publicly on your listing as &ldquo;Owner: &hellip;&rdquo;. More than one owner? List everyone you want shown.</div>
+      </div>
       <div class="field" data-required="true">
         <label for="email">Email</label>
         <input type="email" id="email" name="email" placeholder="you@yourbusiness.com">
@@ -336,7 +346,7 @@
     <div class="field" data-required="true" id="terms-field" style="border:1px solid #D8D5CA;padding:16px 18px;background:#F6F4EC;">
       <label style="display:flex;align-items:flex-start;gap:10px;font-size:16px;color:var(--matte-black);cursor:pointer;margin-bottom:0;">
         <input type="checkbox" id="terms" name="terms" style="width:auto;margin-top:5px;">
-        <span>I agree to the <a href="terms.html" target="_blank" rel="noopener" style="color:#8A6A0E;text-decoration:underline;">Terms of Use</a> and give TOE Connect permission to display my listing details, name, logo and any video link on the directory and in materials that promote it. I keep ownership of my content and can ask to update or remove my listing anytime. A listing places your business in the directory and does not include advertising or promotion of your business beyond that.</span>
+        <span>I agree to the <a href="terms.html" target="_blank" rel="noopener" style="color:#8A6A0E;text-decoration:underline;">Terms of Use</a> and give TOE Connect permission to display my listing details, business name, logo, any owner names I choose to show, and any video link on the directory and in materials that promote it. I keep ownership of my content and can ask to update or remove my listing anytime. A listing places your business in the directory and does not include advertising or promotion of your business beyond that.</span>
       </label>
       <div class="error">Check this box to submit your listing.</div>
     </div>
@@ -555,6 +565,8 @@
 
     const payload = {
       bizname: document.getElementById('bizname').value.trim(),
+      ownername: document.getElementById('ownername').value.trim(),
+      ownernames: document.getElementById('ownernames').value.trim(),
       category: document.getElementById('category').value,
       city: document.getElementById('city').value.trim(),
       street: document.getElementById('street').value.trim(),
