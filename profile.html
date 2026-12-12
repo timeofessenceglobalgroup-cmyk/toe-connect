@@ -199,6 +199,7 @@
     address: '1234 W Main St, Wauwatosa, WI 53213',
     mapLat: 43.0494,
     mapLng: -88.0076,
+    ownerNames: 'Jane Smith and Marcus Lee',
     homeBased: false,
     hoursType: 'Set hours',
     hours: [
@@ -347,6 +348,10 @@
       ? `<div style="margin-top:8px;font-size:16px;color:var(--matte-black);">✉ <a href="mailto:${esc(b.email)}" style="text-decoration:underline;">${esc(b.email)}</a></div>`
       : '';
 
+    const ownerNamesText = String(b.ownerNames || '').trim();
+    const ownerLabel = /\band\b|,|&/i.test(ownerNamesText) ? 'Owners' : 'Owner';
+    const ownerLineHTML = ownerNamesText ? `<div class="profile-loc" style="margin-top:-12px;color:#3a3833;">👤 ${ownerLabel}: ${esc(ownerNamesText)}</div>` : '';
+
     const logoHTML = b.logoUrl
       ? `<img src="${esc(b.logoUrl)}" alt="${esc(b.name)} logo" style="width:96px;height:96px;object-fit:cover;border-radius:8px;margin-bottom:20px;border:1px solid #E4E1D8;">`
       : '';
@@ -358,6 +363,7 @@
       <div class="profile-tag">${esc(b.category)}</div>
       <h1 class="profile-name">${esc(b.name)}</h1>
       <div class="profile-loc">${esc(locLine)}</div>
+      ${ownerLineHTML}
       <div class="badge-row">${badgesHTML}</div>
       <div class="profile-desc">${esc(b.description)}</div>
       ${bioHTML}
