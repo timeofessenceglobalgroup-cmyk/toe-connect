@@ -298,11 +298,19 @@
 
     <fieldset>
       <legend>Contact</legend>
-      <div class="field">
-        <label for="ownername">Your name <span style="color:#6b6860">(owner or contact person)</span></label>
-        <input type="text" id="ownername" name="ownername" maxlength="100" autocomplete="name" placeholder="Jane Smith">
-        <div class="hint">Used only so we can greet you by name when we email you. It is not shown publicly.</div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <div class="field" data-required="true" style="flex:1 1 220px;">
+          <label for="ownerfirst">Your first name</label>
+          <input type="text" id="ownerfirst" name="ownerfirst" maxlength="60" autocomplete="given-name" placeholder="Jane">
+          <div class="error">Enter your first name.</div>
+        </div>
+        <div class="field" data-required="true" style="flex:1 1 220px;">
+          <label for="ownerlast">Your last name</label>
+          <input type="text" id="ownerlast" name="ownerlast" maxlength="60" autocomplete="family-name" placeholder="Smith">
+          <div class="error">Enter your last name.</div>
+        </div>
       </div>
+      <div class="hint" style="margin:-10px 0 18px;">The main contact for this listing. Used only so we can thank you by name. It is not shown publicly.</div>
       <div class="field">
         <label for="ownernames">Owner name(s) to show on my listing <span style="color:#6b6860">(optional)</span></label>
         <input type="text" id="ownernames" name="ownernames" maxlength="150" placeholder="Jane Smith, or Jane Smith and Marcus Lee">
@@ -359,8 +367,9 @@
   </form>
 
   <div id="success-message" style="display:none;text-align:center;padding:40px 20px;">
-    <h2 style="font-size:26px;margin-bottom:12px;">Thank you!</h2>
-    <p style="font-size:17px;color:#5c5a54;max-width:400px;margin:0 auto;">Your listing has been submitted for review. You'll see it live on the directory once it's approved, usually within a few days.</p>
+    <h2 style="font-size:26px;margin-bottom:12px;">Thank you<span id="thanks-name"></span>!</h2>
+    <p style="font-size:17px;color:#3a3833;max-width:420px;margin:0 auto 10px;">We're so glad you're here. It means a lot that you trusted TOE Connect with your business.</p>
+    <p style="font-size:17px;color:#5c5a54;max-width:400px;margin:0 auto;">Your listing has been submitted for review. You'll see it live on the directory once it's approved, usually within a few days. We'll also send you a thank-you email.</p>
     <p style="font-size:16px;color:#5c5a54;max-width:400px;margin:14px auto 0;">Too busy to keep your listing current? We'll do it for you. Use <a href="request-update.html" style="color:#8A6A0E;text-decoration:underline;">Request an update</a> anytime, free.</p>
     <div style="max-width:440px;margin:28px auto 0;padding:18px 20px;border:1px solid #D8D5CA;background:#F6F4EC;text-align:left;">
       <p style="font-size:16px;color:#3a3833;margin:0 0 12px;">Listings are always free. If you'd like to help keep TOE Connect running, a voluntary contribution is welcome. It doesn't affect your listing.</p>
@@ -565,7 +574,8 @@
 
     const payload = {
       bizname: document.getElementById('bizname').value.trim(),
-      ownername: document.getElementById('ownername').value.trim(),
+      ownerfirst: document.getElementById('ownerfirst').value.trim(),
+      ownerlast: document.getElementById('ownerlast').value.trim(),
       ownernames: document.getElementById('ownernames').value.trim(),
       category: document.getElementById('category').value,
       city: document.getElementById('city').value.trim(),
@@ -605,6 +615,8 @@
       if (!res.ok) throw new Error(result.error || 'Submission failed');
 
       this.style.display = 'none';
+      const thanksName = (payload.ownerfirst || '').trim();
+      if (thanksName) document.getElementById('thanks-name').textContent = ', ' + thanksName;
       document.getElementById('success-message').style.display = 'block';
     } catch (err) {
       submitBtn.disabled = false;
