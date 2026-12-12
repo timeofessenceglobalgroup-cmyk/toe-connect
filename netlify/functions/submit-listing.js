@@ -237,6 +237,14 @@ exports.handler = async function (event) {
   duplicateFields['Terms Accepted'] = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' });
   // Optional, owner-reported tag. Kept with the extra columns so a listing still saves if the "Veteran-Owned" column is not in Airtable yet.
   if (data.veteranOwned) duplicateFields['Veteran-Owned'] = true;
+  // Owner names. "Owner Name" is the private contact name (used only for the thank-you email greeting).
+  // "Owner Names (Public)" is shown on the listing only if the owner chose to type it. Both are kept with the
+  // extra columns so a listing still saves if either column is missing in Airtable.
+  const cleanName = (s, max) => String(s || '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+  const ownerName = cleanName(data.ownername, 100);
+  const ownerNamesPublic = cleanName(data.ownernames, 150);
+  if (ownerName) duplicateFields['Owner Name'] = ownerName;
+  if (ownerNamesPublic) duplicateFields['Owner Names (Public)'] = ownerNamesPublic;
   try {
     const dups = await findPossibleDuplicates({ baseId, apiKey, table, email: data.email, phone: data.phone });
     if (dups.length) {
