@@ -67,13 +67,15 @@
   nav a{font-size:14px;color:rgba(251,250,247,0.78);transition:color .15s;}
   nav a:hover{color:var(--gold-light);}
   .nav-cta{
+    background:var(--gold);
     border:1px solid var(--gold);
-    color:var(--gold-light) !important;
+    color:var(--matte-black) !important;
+    font-weight:500;
     padding:9px 20px;
     border-radius:2px;
     transition:background .18s ease, color .18s ease;
   }
-  .nav-cta:hover{background:var(--gold);color:var(--matte-black) !important;}
+  .nav-cta:hover{background:var(--gold-light);border-color:var(--gold-light);color:var(--matte-black) !important;}
   .menu-btn{display:none;background:transparent;color:var(--gold-light);border:1px solid var(--gold);padding:10px 20px;font-family:'Jost',sans-serif;font-size:17px;border-radius:2px;cursor:pointer;}
   .menu-btn:focus-visible,nav a:focus-visible{outline:3px solid var(--gold-light);outline-offset:3px;}
 
@@ -392,6 +394,16 @@
 
   .status-msg{grid-column:1/-1;font-size:16px;color:var(--muted-2);padding:12px 0;}
 
+  /* quick-tap category chips (only shown once there are enough listings) */
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;}
+  .chip-row[hidden]{display:none;}
+  .chip{font-family:inherit;font-size:15px;min-height:40px;padding:8px 16px;border:1px solid var(--border);background:var(--white);color:#3a3833;border-radius:999px;cursor:pointer;transition:background .12s ease, border-color .12s ease;}
+  .chip:hover{border-color:var(--gold);}
+  .chip:focus-visible{outline:3px solid var(--gold-dark);outline-offset:2px;}
+  .chip .n{color:#5c5a54;font-size:13px;margin-left:4px;}
+  .chip.active{background:var(--matte-black);border-color:var(--matte-black);color:var(--gold-light);font-weight:500;}
+  .chip.active .n{color:rgba(232,196,104,0.75);}
+
 
   /* ---------- Owner Spotlight ---------- */
   .spotlight{background:var(--matte-black);color:var(--white);padding:56px 48px;border-top:1px solid rgba(201,162,39,0.35);}
@@ -598,7 +610,8 @@
       <p class="lede">Search a growing network of Wisconsin entrepreneurs, service providers, and creatives — many available in person, some serving clients virtually across state lines.</p>
       <form class="search-bar" id="searchForm" autocomplete="off">
         <input type="text" class="kw" id="kw" placeholder="Business name or keyword" aria-label="Business name or keyword">
-        <input type="text" class="loc" id="loc" placeholder="City or ZIP" aria-label="City or ZIP">
+        <input type="text" class="loc" id="loc" placeholder="City or ZIP" aria-label="City or ZIP" list="cityList">
+        <datalist id="cityList"></datalist>
         <select id="catSelect" aria-label="Category"></select>
         <button type="submit">Search</button>
       </form>
@@ -642,6 +655,7 @@
       <h2>Across Wisconsin</h2>
       <button type="button" class="filter-toggle" id="filterToggle">Filters</button>
     </div>
+    <div class="chip-row" id="chipRow" role="group" aria-label="Quick category filters" hidden></div>
     <div class="results-bar">
       <div><span id="count">0</span> businesses listed</div>
       <div class="bar-right">
@@ -770,12 +784,36 @@
   let locQuery = '';
   let sortMode = 'default';
   const PAGE_SIZE = 12;
+  // Quick-tap category chips appear once there are at least this many listings and 2+ categories in use.
+  // Set CHIPS_MIN_LISTINGS to 0 to preview them with only a few listings.
+  const CHIPS_MIN_LISTINGS = 8;
+  const CHIP_LIMIT = 8;
+  let knownCities = new Set();
   let shown = PAGE_SIZE;
   let lastKey = '';
   let catExpanded = false;
   const activeToggles = new Set();
 
   const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  // "Milwaukee, WI" / "milwaukee" -> "milwaukee" so spellings of the same city match
+  const normCity = (c) => String(c || '').replace(/,?\s*(WI|Wisconsin)\.?$/i, '').trim().toLowerCase();
+
+  // Fills the City or ZIP box with suggestions built from the cities that actually have listings.
+  function buildCityList() {
+    const tally = new Map();
+    allListings.forEach(i => {
+      const key = normCity(i.city);
+      if (!key) return;
+      const shownName = String(i.city).replace(/,?\s*(WI|Wisconsin)\.?$/i, '').trim();
+      const cur = tally.get(key) || { name: shownName, n: 0 };
+      cur.n += 1;
+      tally.set(key, cur);
+    });
+    knownCities = new Set(tally.keys());
+    const rows = [...tally.values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
+    document.getElementById('cityList').innerHTML = rows.map(r => `<option value="${esc(r.name)}" label="${r.n} listed"></option>`).join('');
+  }
 
   const isVerified = (i) => !!(i.businessVerified || i.ownershipReviewed);
   const verifyScore = (i) => [i.businessVerified, i.ownershipReviewed, i.mbeCertified].filter(Boolean).length;
@@ -921,8 +959,13 @@
       if (!keyword.split(/\s+/).every(w => hay.includes(w))) return false;
     }
     if (locQuery) {
-      const hay = [item.city, item.address].join(' ').toLowerCase();
-      if (!hay.includes(locQuery)) return false;
+      if (knownCities.has(locQuery)) {
+        // a full city name matches that city only ("Milwaukee" does not also pull in "West Milwaukee")
+        if (normCity(item.city) !== locQuery) return false;
+      } else {
+        const hay = [item.city, item.address].join(' ').toLowerCase();
+        if (!hay.includes(locQuery)) return false;
+      }
     }
     return true;
   }
@@ -951,12 +994,23 @@
       html += `<li><button type="button" class="cat-btn more" data-more="1" aria-expanded="${catExpanded}">${catExpanded ? 'Show fewer categories' : 'Show all ' + all.length + ' categories'}</button></li>`;
     }
     catList.innerHTML = html;
+    renderChips(counts);
 
     if (focusKey) {
       const btns = Array.from(catList.querySelectorAll('.cat-btn'));
       const target = btns.find(b => focusKey === '__more__' ? b.dataset.more === '1' : b.dataset.cat === focusKey);
       if (target) target.focus();
     }
+  }
+
+  function renderChips(counts) {
+    const row = document.getElementById('chipRow');
+    const cats = Object.keys(counts).filter(c => counts[c] > 0).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b));
+    if (allListings.length < CHIPS_MIN_LISTINGS || (cats.length < 2 && activeCat === 'all')) { row.hidden = true; row.innerHTML = ''; return; }
+    const list = cats.slice(0, CHIP_LIMIT);
+    if (activeCat !== 'all' && !list.includes(activeCat)) list.push(activeCat);
+    row.hidden = false;
+    row.innerHTML = list.map(c => `<button type="button" class="chip${activeCat === c ? ' active' : ''}" data-cat="${esc(c)}" aria-pressed="${activeCat === c}">${esc(c)}<span class="n">${counts[c] || 0}</span></button>`).join('');
   }
 
   function buildCatSelect() {
@@ -1007,6 +1061,7 @@
       return;
     }
     buildCatSelect();
+    buildCityList();
     render();
   }
 
@@ -1018,6 +1073,16 @@
     if (!li) return;
     activeCat = li.dataset.cat;
     render();
+  });
+
+  document.getElementById('chipRow').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-cat]');
+    if (!b) return;
+    const cat = b.dataset.cat;
+    activeCat = (activeCat === cat) ? 'all' : cat;   // tap again to clear
+    render();
+    const again = Array.from(document.querySelectorAll('#chipRow .chip')).find(x => x.dataset.cat === cat);
+    if (again) again.focus();
   });
 
   catSelect.addEventListener('change', () => { activeCat = catSelect.value; render(); });
