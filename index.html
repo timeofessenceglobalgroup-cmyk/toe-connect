@@ -980,7 +980,7 @@
     // categories with the most businesses first; ties keep the original order
     const sorted = all.slice().sort((a, b) => (counts[b] || 0) - (counts[a] || 0) || all.indexOf(a) - all.indexOf(b));
     const LIMIT = 8;
-    let ordered = catExpanded ? all : sorted.slice(0, LIMIT);
+    let ordered = catExpanded ? all : sorted.filter(c => counts[c]).slice(0, LIMIT);
     if (!catExpanded && activeCat !== 'all' && !ordered.includes(activeCat)) ordered = ordered.concat(activeCat);
     const total = Object.values(counts).reduce((a, b) => a + b, 0);
 
